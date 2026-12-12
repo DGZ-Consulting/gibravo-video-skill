@@ -1,0 +1,31 @@
+<template>
+  <style>
+    @font-face{font-family:"Marca";src:url("__FONT__");font-weight:300 900;font-display:block}
+    #root{position:absolute;inset:0;overflow:hidden;background:__FONDO__;font-family:"Marca",sans-serif;color:__TESTO__}
+    #root .motivo{position:absolute;left:-320px;top:-320px;width:calc(100% + 640px);height:calc(100% + 640px);background:url("__MOTIVO__") repeat;background-size:256px 128px;opacity:0.14}
+    #root .blocco{position:absolute;left:52%;top:28%;width:42%}
+    #root .pill{display:inline-block;background:__ACENTO__;color:__INK__;font-weight:800;font-size:40px;padding:8px 30px;border-radius:999px;opacity:0;text-transform:__MAIUSCOLE__}
+    #root .titolo{font-weight:800;font-size:120px;line-height:0.98;letter-spacing:-0.02em;margin-top:26px;text-transform:__MAIUSCOLE__}
+    #root .titolo .riga{display:block;overflow:hidden;padding-bottom:8px}
+    #root .titolo .riga span{display:inline-block}
+  </style>
+  <div id="root" data-composition-id="escena-1" data-width="__W__" data-height="__H__">
+    <div class="motivo" id="e1-motivo"></div>
+    <div class="blocco" id="e1-blocco">
+      <div class="pill" id="e1-pill">Etiqueta</div>
+      <div class="titolo">
+        <span class="riga"><span id="e1-t1">Primera línea</span></span>
+        <span class="riga"><span id="e1-t2">segunda línea</span></span>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Tiempos: los imprime prepara-audio.mjs (segundo en que empieza cada palabra). Escríbelos aquí con la palabra al lado.
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e1-motivo", { x: 0, y: 0 }, { x: 120, y: 60, duration: __DURATA__, ease: "none" }, 0);
+    tl.fromTo("#e1-pill", { opacity: 0, y: 24, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 1.0);
+    tl.fromTo("#e1-t1", { yPercent: 140 }, { yPercent: 0, duration: 0.55, ease: "power4.out" }, 1.6);
+    tl.fromTo("#e1-t2", { yPercent: 140 }, { yPercent: 0, duration: 0.55, ease: "power4.out" }, 2.2);
+    window.__timelines["escena-1"] = tl;
+  </script>
+</template>

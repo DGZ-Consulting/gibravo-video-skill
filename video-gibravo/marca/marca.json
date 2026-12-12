@@ -1,0 +1,34 @@
+{
+  "cliente": "GiBravo Travel",
+  "nota": "Kit di marca per i video di GiBravo Travel. Generato da herramientas/sincronizar.mjs: colori dalla guida /branding, percorsi di questo pacchetto.",
+  "video": {
+    "highlight": "#E8F0FC",
+    "deep": "#004BA5",
+    "punch": "#FF7D08",
+    "money": "#FF7D08",
+    "text": "#FFFFFF",
+    "wash": "#0A1F44",
+    "ink": "#0A1F44",
+    "paper": "#FFFFFF",
+    "font": "fuentes/figtree.woff2",
+    "font_weight": "300 900",
+    "display_font": "fuentes/figtree.woff2",
+    "display_weight": "900",
+    "display_upper": true
+  },
+  "logos": {
+    "oscuro": "logos/gibravo-logo-bianco.svg",
+    "claro": "logos/gibravo-logo-colore.svg",
+    "isotipo": "logos/gibravo-simbolo-colore.svg"
+  },
+  "motivo": "motivo/motivo-blu.svg",
+  "mascota": {
+    "nombre": "Pinino",
+    "script": "pinino/pinino.global.js"
+  },
+  "cta": {
+    "web": "gibravo.it",
+    "whatsapp": "351 978 8531",
+    "url_whatsapp": "https://wa.me/393519788531"
+  }
+}

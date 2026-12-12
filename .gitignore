@@ -1,0 +1,20 @@
+# Claves: nunca en este repo (es público)
+.env
+.env.*
+
+# Carpetas de trabajo y salidas de los vídeos
+trabajo/
+entrega/
+revision/
+motion-trabajo/
+motion-salida/
+film/
+film-9x16/
+renders/
+/audio/
+prueba/
+.hyperframes/
+node_modules/
+*.mp4
+*.mov
+*.wav

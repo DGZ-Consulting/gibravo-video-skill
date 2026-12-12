@@ -1,0 +1,24 @@
+{
+  "titulo": "EJEMPLO · Pinino presenta un viaje (datos inventados)",
+  "idioma": "it",
+  "formato": "9:16",
+  "duracion": 14,
+  "marca": "C:/GiBravo-Video/skill/video-gibravo/marca/marca.json",
+  "mascota": {
+    "script": "C:/GiBravo-Video/skill/video-gibravo/marca/pinino/pinino.global.js",
+    "boca": "volumen",
+    "reposo": "logo",
+    "disco": true
+  },
+  "voz": {
+    "id": "8mQJDXosjyYXn4Apz2Lz",
+    "nombre": "Pinino",
+    "modelo": "eleven_v3",
+    "pronuncia": { "GiBravo": "Gibravo" }
+  },
+  "escenas": [
+    { "id": "ciao", "texto": "[excited] Ciao! Sono Pinino, di GiBravo." },
+    { "id": "viaggio", "texto": "[warmly] Domenica andiamo a Livigno, in pullman da Milano." },
+    { "id": "prenota", "texto": "[excited] Scrivici su WhatsApp e prenota il tuo posto!" }
+  ]
+}

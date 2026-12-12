@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="__LANG__" data-resolution="__RES__">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__W__, height=__H__" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/mascota.global.js"></script>
+    <script src="assets/config.js"></script>
+    <script src="assets/bocca.js"></script>
+    <script src="assets/motore-mascota.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: __W__px; height: __H__px; overflow: hidden; background: __FONDO__; }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; }
+      /* la mascota va sobre su disco (color de papel) si no tiene aro propio: guion.mascota.disco */
+      #pin-disco { display: __DISCO__; position: absolute; left: 64px; top: 812px; width: 196px; height: 196px; border-radius: 50%; background: __CARTA__; border: 6px solid __ACENTO__; box-shadow: 0 18px 40px rgba(0,0,0,0.35); opacity: 0; z-index: 50; }
+      #pin { position: absolute; left: 0; top: 0; width: 200px; height: 200px; transform-origin: 50% 50%; z-index: 51; }
+      #pin svg { display: block; width: 200px; height: 200px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <!-- __TITOLO__ · film de la skill video-mascota: escenas en compositions/, voz y boca de prepara-audio.mjs -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATA__" data-width="__W__" data-height="__H__">
+      <div id="escena-1" data-composition-id="escena-1" data-composition-src="compositions/escena-1.html" data-start="0" data-duration="__DURATA__" data-track-index="1" data-track-kind="graphics" data-width="__W__" data-height="__H__"></div>
+
+      <!-- la mascota: un solo personaje para todo el film, encima de las escenas -->
+      <div id="pin-disco"></div>
+      <div id="pin"><svg id="pin-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"></svg></div>
+
+      <!-- voz:inicio -->
+      <!-- voz:fin -->
+
+      <!-- efectos: uno por acción visible (entrada, clic, aparición) -->
+      <audio id="fx-entra" class="clip" src="assets/audio/whoosh.mp3" data-start="0.05" data-duration="0.57" data-volume="0.3" data-track-index="20"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const DURATA = __DURATA__;
+
+      // posiciones de la mascota: centro (cx, cy) y lado en px
+      const P = (cx, cy, lato) => ({ x: cx - 100, y: cy - 100, scale: lato / 200 });
+      const GRANDE = P(__W__ * 0.27, __H__ * 0.52, Math.min(__W__, __H__) * 0.56);
+      const ANGOLO = P(162, __H__ - 176, 176);
+
+      tl.set("#pin", { ...P(__W__ + 160, -160, 260), rotation: 20 }, 0);
+      tl.to("#pin", { x: GRANDE.x, y: GRANDE.y, scale: GRANDE.scale, rotation: 0, duration: 1.2, ease: "back.out(1.3)" }, 0);
+      // ejemplo: a la esquina con el disco cuando empieza el contenido
+      // tl.to("#pin", { ...ANGOLO, duration: 0.65, ease: "power3.inOut" }, 7);
+      // tl.fromTo("#pin-disco", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 7.35);
+
+      // estados de la mascota en el tiempo (modos comunes: idle, wave, guide, cheer)
+      MotoreMascota(tl, {
+        svg: document.getElementById("pin-svg"),
+        durata: DURATA,
+        modi: [[0, "wave"], [2.2, "idle"], [DURATA - 2, "cheer"]],
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

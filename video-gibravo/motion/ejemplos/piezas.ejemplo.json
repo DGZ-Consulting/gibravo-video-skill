@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ejemplo-ultimi-posti",
+    "marca": "C:/GiBravo-Video/skill/video-gibravo/marca/marca.json",
+    "plantilla": "ultimas-plazas-bus",
+    "formatos": ["9x16", "4x5"],
+    "sonido": true,
+    "_fuente": "EJEMPLO con datos inventados: nunca se entrega así.",
+    "datos": {
+      "etiqueta": "Ultimi posti",
+      "titulo1": "Lucerna",
+      "titulo2": "6 dicembre",
+      "total": 53,
+      "liberi": [3, 42, 45, 46, 47, 48, 49, 50, 51, 52, 53],
+      "textoPlazas": "posti rimasti",
+      "precio": "65 €",
+      "nota": "adulti · bambini 60 €",
+      "cta": "Prenota\nil tuo posto",
+      "ctaBoton": "WhatsApp 351 978 8531",
+      "aviso": "Esempio"
+    }
+  },
+  {
+    "id": "ejemplo-partenza",
+    "marca": "C:/GiBravo-Video/skill/video-gibravo/marca/marca.json",
+    "plantilla": "salida-confirmada",
+    "formatos": ["9x16", "4x5"],
+    "sonido": true,
+    "_fuente": "EJEMPLO con datos inventados: nunca se entrega así.",
+    "datos": {
+      "etiqueta": "Partenza confermata",
+      "titulo1": "Praga, Vienna",
+      "titulo2": "e Budapest",
+      "detalles": [
+        { "titulo": "12–18 aprile", "sub": "7 giorni, 6 notti", "icono": "C:/GiBravo-Video/skill/video-gibravo/marca/icone/duo/calendario.svg" },
+        { "titulo": "In pullman da Milano", "sub": "Accompagnatore in spagnolo", "icono": "C:/GiBravo-Video/skill/video-gibravo/marca/icone/duo/pullman.svg" },
+        { "titulo": "Hotel e colazione", "sub": "Tre capitali, un solo viaggio", "icono": "C:/GiBravo-Video/skill/video-gibravo/marca/icone/duo/hotel.svg" }
+      ],
+      "precio": "da 489 €",
+      "nota": "a persona · tutto compreso",
+      "cta": "Prenota su\ngibravo.it",
+      "ctaBoton": "WhatsApp 351 978 8531",
+      "aviso": "Esempio"
+    }
+  }
+]
